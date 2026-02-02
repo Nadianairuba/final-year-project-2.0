@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedConnect Uganda | Complete Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #0d4a6b;
+            --accent-color: #34a853;
+            --warning-color: #fbbc05;
+            --danger-color: #ea4335;
+            --light-color: #f8f9fa;
+            --dark-color: #202124;
+            --gray-color: #5f6368;
+            --light-gray: #e8f0fe;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --sidebar-width: 260px;
+            --header-height: 72px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f5f7fb;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            height: var(--header-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.6rem;
+        }
+        
+        .logo-container i {
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+        
+        .logo-text span {
+            color: var(--accent-color);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .notification-bell {
+            position: relative;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .notification-bell:hover {
+            color: var(--accent-color);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger-color);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-color), #2ecc71);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.1rem;
+        }
+        
+        /* Navigation Styles */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Main Content Layout */
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - var(--header-height));
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: white;
+            box-shadow: var(--box-shadow);
+            padding: 25px 0;
+            height: calc(100vh - var(--header-height));
+            position: sticky;
+            top: var(--header-height);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0 15px;
+            margin-top: 20px;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 8px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--gray-color);
+            font-weight: 500;
+            transition: var(--transition);
+            width: 100%;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: var(--light-gray);
+            color: var(--primary-color);
+            transform: translateX(4px);
+        }
+        
+        .sidebar-menu a.active {
+            background: linear-gradient(90deg, rgba(26, 115, 232, 0.15), rgba(26, 115, 232, 0.05));
+            border-left: 4px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .sidebar-menu i {
+            width: 24px;
+            font-size: 1.2rem;
+        }
+        
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 20px 15px;
+            border-top: 1px solid #eee;
+            font-size: 0.85rem;
+            color: var(--gray-color);
+            text-align: center;
+        }
+        
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .page-title {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .page-title i {
+            color: var(--primary-color);
+            background: var(--light-gray);
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+        
+        .section {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+        
+        .section:hover {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section-title {
+            font-size: 1.6rem;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--primary-color);
+            background: var(--light-gray);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .view-all {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+        
+        .view-all:hover {
+            color: var(--secondary-color);
+            transform: translateX(3px);
+        }
+        
+        /* Homepage Specific Styles */
+        .hero {
+            background: linear-gradient(rgba(13, 74, 107, 0.85), rgba(26, 115, 232, 0.9)), url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2e9249;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border: 1px solid #eaeaea;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+            border-color: var(--light-gray);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            background: linear-gradient(135deg, var(--light-gray), #d2e3fc);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .feature-card p {
+            color: var(--gray-color);
+            margin-top: 10px;
+        }
+        
+        /* Prescription Management Styles */
+        .prescriptions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .prescriptions-table th {
+            background-color: var(--light-gray);
+            padding: 14px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--secondary-color);
+            border-bottom: 2px solid #e0e6ef;
+        }
+        
+        .prescriptions-table td {
+            padding: 14px 15px;
+            border-bottom: 1px solid #eee;
+            color: var(--gray-color);
+        }
+        
+        .prescriptions-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .prescriptions-table tr:hover {
+            background-color: #f9fbfd;
+        }
+        
+        .medication-name {
+            font-weight: 600;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .medication-name i {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+        }
+        
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .status.active {
+            background: rgba(52, 168, 83, 0.15);
+            color: var(--accent-color);
+        }
+        
+        .status.expired {
+            background: rgba(234, 67, 53, 0.1);
+            color: var(--danger-color);
+        }
+        
+        .status.pending {
+            background: rgba(251, 188, 5, 0.15);
+            color: #d39e00;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin: 3px 0;
+        }
+        
+        .action-btn:hover {
+            background: var(--light-gray);
+            transform: translateY(-1px);
+        }
+        
+        .action-btn.details {
+            color: var(--accent-color);
+        }
+        
+        .action-btn.refill {
+            color: #1a73e8;
+        }
+        
+        .prescription-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+        
+        .prescription-header {
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .prescription-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .prescription-id {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-top: 8px;
+            display: inline-block;
+        }
+        
+        .prescription-body {
+            padding: 30px;
+        }
+        
+        .prescription-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+            color: var(--gray-color);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: var(--dark-color);
+            font-size: 1.2rem;
+        }
+        
+        .doctor-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 8px;
+        }
+        
+        .doctor-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), #4285f4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .schedule-item {
+            background: var(--light-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border-left: 5px solid var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .schedule-item.morning {
+            border-left-color: var(--accent-color);
+        }
+        
+        .schedule-item.afternoon {
+            border-left-color: var(--warning-color);
+        }
+        
+        .schedule-item.evening {
+            border-left-color: var(--danger-color);
+        }
+        
+        .schedule-time {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+        }
+        
+        .schedule-dose {
+            background: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 8px;
+            display: inline-block;
+            font-size: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .log-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--secondary-color);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+        }
+        
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .btn-success {
+            background: var(--accent-color);
+            color: white;
+            padding: 14px 28px;
+        }
+        
+        .btn-success:hover {
+            background: #2e9249;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 12px 25px;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            border-top: 5px solid var(--accent-color);
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card.adherence {
+            border-top-color: var(--accent-color);
+        }
+        
+        .stat-card.missed {
+            border-top-color: var(--danger-color);
+        }
+        
+        .stat-card.consistency {
+            border-top-color: var(--warning-color);
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 12px 0;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .stat-label {
+            color: var(--gray-color);
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+        
+        .chart-container {
+            height: 250px;
+            margin-top: 25px;
+            position: relative;
+        }
+        
+        .reminder-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 20px;
+        }
+        
+        .reminder-item {
+            background: var(--light-color);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--primary-color);
+            transition: var(--transition);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+        }
+        
+        .reminder-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .reminder-item.urgent {
+            border-left-color: var(--danger-color);
+            background: rgba(234, 67, 53, 0.05);
+            box-shadow: 0 0 15px rgba(234, 67, 53, 0.1);
+        }
+        
+        .reminder-time {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+        }
+        
+        .reminder-med {
+            font-weight: 500;
+            margin-top: 5px;
+            color: var(--gray-color);
+            font-size: 1.05rem;
+        }
+        
+        .reminder-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .reminder-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1.3rem;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        
+        .reminder-btn.take {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .reminder-btn.take:hover {
+            background: #279342;
+            transform: scale(1.15) translateY(-2px);
+            box-shadow: 0 4px 10px rgba(52, 168, 83, 0.4);
+        }
+        
+        .reminder-btn.snooze {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .reminder-btn.snooze:hover {
+            background: #e0a800;
+            transform: scale(1.15) translateY(-2px);
+            box-shadow: 0 4px 10px rgba(251, 188, 5, 0.4);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .instructions-field {
+            grid-column: 1 / -1;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .sidebar {
+                width: 85px;
+            }
+            
+            .sidebar-menu span {
+                display: none;
+            }
+            
+            .sidebar-menu a {
+                justify-content: center;
+                padding: 15px;
+            }
+            
+            .sidebar-menu i {
+                width: auto;
+                margin-right: 0;
+                font-size: 1.4rem;
+            }
+            
+            .sidebar-footer {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: var(--header-height);
+                right: -100%;
+                flex-direction: column;
+                background: white;
+                width: 80%;
+                height: calc(100vh - var(--header-height));
+                padding: 30px;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                right: 0;
+            }
+            
+            nav a {
+                color: var(--dark-color);
+                font-size: 1.4rem;
+                padding: 15px 0;
+                border-bottom: 1px solid #eee;
+                width: 100%;
+            }
+            
+            nav a:hover, nav a.active {
+                background: transparent;
+                color: var(--primary-color);
+                transform: none;
+            }
+            
+            .sidebar {
+                position: fixed;
+                left: -100%;
+                z-index: 1000;
+                box-shadow: 5px 0 15px rgba(0,0,0,0.15);
+                transition: var(--transition);
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .content-area {
+                padding: 20px;
+            }
+            
+            .page-title {
+                font-size: 1.9rem;
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 350px;
+                justify-content: center;
+            }
+            
+            .prescription-details, .log-form, .form-grid, .stats-container, .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-container {
+                font-size: 1.4rem;
+            }
+            
+            .user-menu {
+                gap: 12px;
+            }
+            
+            .avatar {
+                width: 35px;
+                height: 35px;
+                font-size: 0.95rem;
+            }
+            
+            .notification-bell {
+                font-size: 1.2rem;
+            }
+            
+            .hero {
+                padding: 40px 15px;
+            }
+            
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            
+            .hero-buttons {
+                gap: 12px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .reminder-actions {
+                flex-direction: column;
+                height: 100px;
+            }
+            
+            .reminder-btn {
+                width: 100%;
+                border-radius: 10px;
+                margin-bottom: 8px;
+                font-size: 1.1rem;
+                padding: 8px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .prescription-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="logo-container">
+            <i class="fas fa-heartbeat"></i>
+            <div class="logo-text">MedConnect<span>Uganda</span> Hospital</div>
+        </div>
+        
+        <button class="mobile-menu-btn" id="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="#" class="active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" data-page="appointments"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+                <li><a href="#" data-page="prescriptions"><i class="fas fa-prescription"></i> Prescriptions</a></li>
+                <li><a href="#"><i class="fas fa-user-injured"></i> Patients</a></li>
+                <li><a href="#"><i class="fas fa-hospital"></i> Departments</a></li>
+                <li class="user-menu">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">4</span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar">DR</div>
+                        <div>
+                            <div style="font-weight: 500">Dr. Nadia Nairuba</div>
+                            <div style="font-size: 0.85rem; opacity: 0.9">Cardiology</div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" data-page="home"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+                <li><a href="#" data-page="appointments"><i class="fas fa-calendar-check"></i> <span>Appointments</span></a></li>
+                <li><a href="#" data-page="prescriptions" class="active-page"><i class="fas fa-prescription"></i> <span>Prescriptions</span></a></li>
+                <li><a href="#"><i class="fas fa-user-injured"></i> <span>Patient Records</span></a></li>
+                <li><a href="#"><i class="fas fa-file-medical"></i> <span>Medical History</span></a></li>
+                <li><a href="#"><i class="fas fa-video"></i> <span>Telemedicine</span></a></li>
+                <li><a href="#"><i class="fas fa-chart-line"></i> <span>Analytics</span></a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <p>MedConnect Uganda System<br>v2.1.0 &copy; 2026</p>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content-area">
+            <!-- Homepage -->
+            <section id="home" class="page active">
+                <h1 class="page-title"><i class="fas fa-home"></i> Welcome to MedConnect Uganda</h1>
+                
+                <div class="hero">
+                    <h1>Your Health, Our Priority</h1>
+                    <p>Effortlessly manage appointments, prescriptions, and patient care through our secure, integrated healthcare platform.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" id="goto-prescriptions">
+                            <i class="fas fa-prescription"></i> Manage Prescriptions
+                        </button>
+                        <button class="btn btn-secondary" id="schedule-appointment">
+                            <i class="fas fa-calendar-plus"></i> Schedule Appointment
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-star"></i> Our Services</h2>
+                    </div>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h3>Appointment Scheduling</h3>
+                            <p>Book, reschedule, or cancel appointments with your preferred doctors 24/7.</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-prescription"></i>
+                            </div>
+                            <h3>Prescription Management</h3>
+                            <p>Create, track, and manage prescriptions with automated reminders and adherence tracking.</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-file-medical"></i>
+                            </div>
+                            <h3>Patient Records</h3>
+                            <p>Secure access to comprehensive medical histories, test results, and treatment plans.</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <h3>Telemedicine</h3>
+                            <p>Virtual consultations with healthcare providers from the comfort of your home.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-tachometer-alt"></i> System Overview</h2>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; text-align: center;">
+                        <div style="padding: 25px; background: var(--light-gray); border-radius: var(--border-radius);">
+                            <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary-color);">1,248</div>
+                            <div style="margin-top: 10px; font-weight: 500;">Active Patients</div>
+                        </div>
+                        <div style="padding: 25px; background: rgba(52, 168, 83, 0.1); border-radius: var(--border-radius);">
+                            <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-color);">342</div>
+                            <div style="margin-top: 10px; font-weight: 500;">Today's Appointments</div>
+                        </div>
+                        <div style="padding: 25px; background: rgba(26, 115, 232, 0.1); border-radius: var(--border-radius);">
+                            <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary-color);">189</div>
+                            <div style="margin-top: 10px; font-weight: 500;">Active Prescriptions</div>
+                        </div>
+                        <div style="padding: 25px; background: rgba(251, 188, 5, 0.15); border-radius: var(--border-radius);">
+                            <div style="font-size: 2.5rem; font-weight: 700; color: var(--warning-color);">28</div>
+                            <div style="margin-top: 10px; font-weight: 500;">Pending Refills</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Prescriptions Page -->
+            <section id="prescriptions" class="page">
+                <h1 class="page-title"><i class="fas fa-prescription-bottle-alt"></i> Prescription Management</h1>
+                
+                <!-- Prescriptions List Section -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-list"></i> Active Prescriptions</h2>
+                        <button class="btn btn-primary" id="create-prescription-btn">
+                            <i class="fas fa-plus"></i> Create New Prescription
+                        </button>
+                    </div>
+                    
+                    <table class="prescriptions-table">
+                        <thead>
+                            <tr>
+                                <th>Medication</th>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Start Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><div class="medication-name"><i class="fas fa-pills"></i> Lisinopril 10mg</div></td>
+                                <td>James Wilson</td>
+                                <td>Dr. Nadia Nairuba</td>
+                                <td>Jan 15, 2026</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="action-btn details"><i class="fas fa-eye"></i> Details</button>
+                                    <button class="action-btn refill"><i class="fas fa-redo"></i> Refill</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><div class="medication-name"><i class="fas fa-capsules"></i> Metformin 500mg</div></td>
+                                <td>Maria Garcia</td>
+                                <td>Dr. Edwin Mugumenamani</td>
+                                <td>Jan 22, 2026</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="action-btn details"><i class="fas fa-eye"></i> Details</button>
+                                    <button class="action-btn refill"><i class="fas fa-redo"></i> Refill</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><div class="medication-name"><i class="fas fa-tablets"></i> Atorvastatin 20mg</div></td>
+                                <td>Robert Johnson</td>
+                                <td>Dr. Nadia Nairuba</td>
+                                <td>Dec 5, 2025</td>
+                                <td><span class="status expired">Expired</span></td>
+                                <td>
+                                    <button class="action-btn details"><i class="fas fa-eye"></i> Details</button>
+                                    <button class="action-btn refill"><i class="fas fa-sync"></i> Renew</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><div class="medication-name"><i class="fas fa-syringe"></i> Insulin Glargine</div></td>
+                                <td>Emily Davis</td>
+                                <td>Ojuka Philip</td>
+                                <td>Jan 28, 2026</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <button class="action-btn details"><i class="fas fa-eye"></i> Details</button>
+                                    <button class="action-btn refill"><i class="fas fa-check"></i> Approve</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><div class="medication-name"><i class="fas fa-pills"></i> Amlodipine 5mg</div></td>
+                                <td>Michael Brown</td>
+                                <td>Dr. Nadia Nairuba</td>
+                                <td>Jan 10, 2026</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="action-btn details"><i class="fas fa-eye"></i> Details</button>
+                                    <button class="action-btn refill"><i class="fas fa-redo"></i> Refill</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Prescription Details Section -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-file-prescription"></i> Prescription Details</h2>
+                    </div>
+                    
+                    <div class="prescription-card">
+                        <div class="prescription-header">
+                            <div>
+                                <div class="prescription-title">Lisinopril 10mg</div>
+                                <div class="prescription-id">Prescription ID: RX-78945612</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 1.1rem; opacity: 0.95; margin-bottom: 5px;">Issued: Jan 15, 2026</div>
+                                <div style="font-size: 1.1rem; opacity: 0.95;">Valid Until: Apr 15, 2026</div>
+                            </div>
+                        </div>
+                        
+                        <div class="prescription-body">
+                            <div class="prescription-details">
+                                <div class="detail-item">
+                                    <span class="detail-label"><i class="fas fa-user-injured"></i> Patient</span>
+                                    <span class="detail-value">James Wilson</span>
+                                    <span style="color: var(--gray-color); margin-top: 5px">DOB: May 12, 1978 | MRN: PT-45821</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label"><i class="fas fa-user-md"></i> Prescribing Doctor</span>
+                                    <div class="doctor-info">
+                                        <div class="doctor-avatar">SM</div>
+                                        <div>
+                                            <div class="detail-value">Dr. Nadia Nairuba</div>
+                                            <div style="color: var(--gray-color); margin-top: 5px">Cardiology Department</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label"><i class="fas fa-syringe"></i> Dosage</span>
+                                    <span class="detail-value">10mg</span>
+                                    <span style="color: var(--gray-color); margin-top: 5px">Once daily</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label"><i class="fas fa-redo"></i> Refills Remaining</span>
+                                    <span class="detail-value">2 of 3</span>
+                                    <span style="color: var(--gray-color); margin-top: 5px">Next refill: Feb 15, 2026</span>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 30px; padding-top: 25px; border-top: 1px solid #eee;">
+                                <h3 class="section-title"><i class="fas fa-clock"></i> Medication Schedule</h3>
+                                <div class="schedule-grid">
+                                    <div class="schedule-item morning">
+                                        <div class="schedule-time">8:00 AM</div>
+                                        <div>Morning Dose</div>
+                                        <div class="schedule-dose">1 Tablet</div>
+                                    </div>
+                                    <div class="schedule-item afternoon">
+                                        <div class="schedule-time">2:00 PM</div>
+                                        <div>Afternoon Dose</div>
+                                        <div class="schedule-dose">1 Tablet</div>
+                                    </div>
+                                    <div class="schedule-item evening">
+                                        <div class="schedule-time">8:00 PM</div>
+                                        <div>Evening Dose</div>
+                                        <div class="schedule-dose">1 Tablet</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 35px; padding-top: 25px; border-top: 1px solid #eee;">
+                                <h3 class="section-title"><i class="fas fa-clipboard-check"></i> Log Medication Taken</h3>
+                                <form class="log-form">
+                                    <div class="form-group">
+                                        <label for="log-date"><i class="far fa-calendar"></i> Date</label>
+                                        <input type="date" id="log-date" class="form-control" value="2026-01-31">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="log-time"><i class="far fa-clock"></i> Time Taken</label>
+                                        <input type="time" id="log-time" class="form-control" value="08:15">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="log-dose"><i class="fas fa-pills"></i> Dosage Taken</label>
+                                        <select id="log-dose" class="form-control">
+                                            <option>Full dose (10mg)</option>
+                                            <option>Half dose (5mg)</option>
+                                            <option>Missed dose</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group instructions-field">
+                                        <label for="log-notes"><i class="fas fa-sticky-note"></i> Notes (Optional)</label>
+                                        <textarea id="log-notes" class="form-control" placeholder="Any side effects or notes about this dose..."></textarea>
+                                    </div>
+                                    <div class="form-group" style="grid-column: span 2; display: flex; justify-content: flex-end;">
+                                        <button type="submit" class="btn btn-success"><i class="fas fa-check-circle"></i> Log Medication</button>
+                                    </div>
+                                </form>
+                            </div>
+                            
+                            <div style="margin-top: 35px; padding-top: 25px; border-top: 1px solid #eee;">
+                                <h3 class="section-title"><i class="fas fa-chart-pie"></i> Adherence Statistics (Last 30 Days)</h3>
+                                <div class="stats-container">
+                                    <div class="stat-card adherence">
+                                        <div style="font-size: 1rem; color: var(--gray-color);">Adherence Rate</div>
+                                        <div class="stat-value">92%</div>
+                                        <div class="stat-label">On schedule</div>
+                                    </div>
+                                    <div class="stat-card missed">
+                                        <div style="font-size: 1rem; color: var(--gray-color);">Missed Doses</div>
+                                        <div class="stat-value">3</div>
+                                        <div class="stat-label">of 30 scheduled</div>
+                                    </div>
+                                    <div class="stat-card consistency">
+                                        <div style="font-size: 1rem; color: var(--gray-color);">Consistency</div>
+                                        <div class="stat-value">88%</div>
+                                        <div class="stat-label">Same time daily</div>
+                                    </div>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="adherenceChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 35px; padding-top: 25px; border-top: 1px solid #eee;">
+                                <h3 class="section-title"><i class="fas fa-bell"></i> Upcoming Reminders</h3>
+                                <div class="reminder-list">
+                                    <div class="reminder-item urgent">
+                                        <div>
+                                            <div class="reminder-time">Today, 2:00 PM</div>
+                                            <div class="reminder-med">Lisinopril 10mg - Afternoon Dose</div>
+                                        </div>
+                                        <div class="reminder-actions">
+                                            <button class="reminder-btn take" title="Mark as taken"><i class="fas fa-check"></i></button>
+                                            <button class="reminder-btn snooze" title="Snooze 15 min"><i class="fas fa-clock"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="reminder-item">
+                                        <div>
+                                            <div class="reminder-time">Today, 8:00 PM</div>
+                                            <div class="reminder-med">Lisinopril 10mg - Evening Dose</div>
+                                        </div>
+                                        <div class="reminder-actions">
+                                            <button class="reminder-btn take" title="Mark as taken"><i class="fas fa-check"></i></button>
+                                            <button class="reminder-btn snooze" title="Snooze 15 min"><i class="fas fa-clock"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="reminder-item">
+                                        <div>
+                                            <div class="reminder-time">Tomorrow, 8:00 AM</div>
+                                            <div class="reminder-med">Lisinopril 10mg - Morning Dose</div>
+                                        </div>
+                                        <div class="reminder-actions">
+                                            <button class="reminder-btn take" title="Mark as taken"><i class="fas fa-check"></i></button>
+                                            <button class="reminder-btn snooze" title="Snooze 15 min"><i class="fas fa-clock"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Create Prescription Section -->
+                <div class="section" id="create-prescription-section" style="display: none;">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-plus-circle"></i> Create New Prescription</h2>
+                        <button class="btn btn-outline" id="cancel-create-btn">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                    
+                    <form id="prescription-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="patient"><i class="fas fa-user-injured"></i> Patient</label>
+                                <select id="patient" class="form-control" required>
+                                    <option value="">Select Patient</option>
+                                    <option>James Wilson</option>
+                                    <option>Maria Garcia</option>
+                                    <option>Robert Johnson</option>
+                                    <option>Emily Davis</option>
+                                    <option>Michael Brown</option>
+                                    <option>Sarah Thompson</option>
+                                    <option>David Miller</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="medication"><i class="fas fa-pills"></i> Medication</label>
+                                <select id="medication" class="form-control" required>
+                                    <option value="">Select Medication</option>
+                                    <option>Lisinopril 10mg</option>
+                                    <option>Metformin 500mg</option>
+                                    <option>Atorvastatin 20mg</option>
+                                    <option>Insulin Glargine</option>
+                                    <option>Amlodipine 5mg</option>
+                                    <option>Levothyroxine 75mcg</option>
+                                    <option>Amoxicillin 500mg</option>
+                                    <option>Omeprazole 20mg</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="dosage"><i class="fas fa-syringe"></i> Dosage</label>
+                                <input type="text" id="dosage" class="form-control" placeholder="e.g., 10mg" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="frequency"><i class="fas fa-clock"></i> Frequency</label>
+                                <select id="frequency" class="form-control" required>
+                                    <option value="">Select Frequency</option>
+                                    <option>Once daily</option>
+                                    <option>Twice daily</option>
+                                    <option>Three times daily</option>
+                                    <option>Every 6 hours</option>
+                                    <option>Every 8 hours</option>
+                                    <option>As needed</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="start-date"><i class="far fa-calendar-alt"></i> Start Date</label>
+                                <input type="date" id="start-date" class="form-control" value="2026-01-31" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="end-date"><i class="far fa-calendar-times"></i> End Date (Optional)</label>
+                                <input type="date" id="end-date" class="form-control" value="2026-04-30">
+                            </div>
+                            <div class="form-group instructions-field">
+                                <label for="instructions"><i class="fas fa-sticky-note"></i> Special Instructions</label>
+                                <textarea id="instructions" class="form-control" placeholder="e.g., Take with food, Avoid alcohol, Take on empty stomach, etc."></textarea>
+                            </div>
+                            <div class="form-group instructions-field">
+                                <label for="notes"><i class="fas fa-comment-dots"></i> Doctor's Notes</label>
+                                <textarea id="notes" class="form-control" placeholder="Additional notes for pharmacy or patient..."></textarea>
+                            </div>
+                        </div>
+                        <div style="margin-top: 30px; display: flex; justify-content: flex-end; gap: 15px;">
+                            <button type="button" class="btn btn-outline" id="cancel-form-btn">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-prescription"></i> Create Prescription
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            
+            <!-- Appointments Page (Placeholder) -->
+            <section id="appointments" class="page">
+                <h1 class="page-title"><i class="fas fa-calendar-check"></i> Appointment Management</h1>
+                <div class="section" style="text-align: center; padding: 50px;">
+                    <i class="fas fa-calendar-check" style="font-size: 4rem; color: var(--primary-color); margin-bottom: 20px;"></i>
+                    <h2 style="font-size: 2rem; margin-bottom: 15px;">Appointment Management System</h2>
+                    <p style="font-size: 1.2rem; color: var(--gray-color); max-width: 600px; margin: 0 auto 30px;">
+                        This page would contain the appointment scheduling interface with calendar view, patient search, 
+                        appointment creation forms, and upcoming appointments list.
+                    </p>
+                    <button class="btn btn-primary" id="back-to-home-from-appointments">
+                        <i class="fas fa-home"></i> Return to Homepage
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Page Navigation
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('[data-page]');
+            const sidebarLinks = document.querySelectorAll('.sidebar-menu a');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const navMenu = document.getElementById('nav-menu');
+            const sidebar = document.getElementById('sidebar');
+            
+            // Show page function
+            function showPage(pageId) {
+                pages.forEach(page => page.classList.remove('active'));
+                document.getElementById(pageId).classList.add('active');
+                
+                // Update active navigation links
+                navLinks.forEach(link => link.classList.remove('active'));
+                sidebarLinks.forEach(link => link.classList.remove('active'));
+                
+                document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+                document.querySelector(`.sidebar-menu a[data-page="${pageId}"]`).classList.add('active');
+                
+                // Close mobile menu if open
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    document.querySelector('#mobile-menu-btn i').classList.remove('fa-times');
+                    document.querySelector('#mobile-menu-btn i').classList.add('fa-bars');
+                }
+                
+                // Close sidebar on mobile
+                if (window.innerWidth <= 768 && sidebar.classList.contains('active')) {
+                    sidebar.classList.remove('active');
+                }
+            }
+            
+            // Set up navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+            
+            // Sidebar navigation
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+            
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (navMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('#nav-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        document.querySelector('#mobile-menu-btn i').classList.add('fa-bars');
+                        document.querySelector('#mobile-menu-btn i').classList.remove('fa-times');
+                    }
+                });
+            });
+            
+            // Sidebar toggle for mobile
+            if (window.innerWidth <= 768) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            // Prescription Management Functionality
+            const createPrescriptionBtn = document.getElementById('create-prescription-btn');
+            const cancelCreateBtn = document.getElementById('cancel-create-btn');
+            const cancelFormBtn = document.getElementById('cancel-form-btn');
+            const createPrescriptionSection = document.getElementById('create-prescription-section');
+            const prescriptionForm = document.getElementById('prescription-form');
+            const gotoPrescriptionsBtn = document.getElementById('goto-prescriptions');
+            const scheduleAppointmentBtn = document.getElementById('schedule-appointment');
+            const backToHomeBtn = document.getElementById('back-to-home-from-appointments');
+            
+            // Show create prescription form
+            createPrescriptionBtn.addEventListener('click', () => {
+                createPrescriptionSection.style.display = 'block';
+                document.querySelector('#prescriptions .section-header h2').scrollIntoView({behavior: 'smooth'});
+            });
+            
+            // Cancel create prescription
+            cancelCreateBtn.addEventListener('click', () => {
+                createPrescriptionSection.style.display = 'none';
+            });
+            
+            cancelFormBtn.addEventListener('click', () => {
+                createPrescriptionSection.style.display = 'none';
+            });
+            
+            // Form submission
+            prescriptionForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Prescription created successfully!\n\nPatient: James Wilson\nMedication: Lisinopril 10mg\nDosage: 10mg once daily\nValid until: Apr 30, 2026');
+                prescriptionForm.reset();
+                createPrescriptionSection.style.display = 'none';
+            });
+            
+            // Navigation buttons
+            gotoPrescriptionsBtn.addEventListener('click', () => {
+                showPage('prescriptions');
+            });
+            
+            scheduleAppointmentBtn.addEventListener('click', () => {
+                showPage('appointments');
+            });
+            
+            backToHomeBtn.addEventListener('click', () => {
+                showPage('home');
+            });
+            
+            // Log medication form
+            const logForm = document.querySelector('.log-form');
+            logForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Medication logged successfully for Lisinopril 10mg at 8:15 AM on Jan 31, 2026');
+                logForm.reset();
+                document.getElementById('log-date').value = '2026-01-31';
+                document.getElementById('log-time').value = '08:15';
+            });
+            
+            // Reminder buttons
+            document.querySelectorAll('.reminder-btn.take').forEach(button => {
+                button.addEventListener('click', function() {
+                    const reminderItem = this.closest('.reminder-item');
+                    reminderItem.style.opacity = '0.75';
+                    reminderItem.style.borderLeftColor = '#34a853';
+                    this.innerHTML = '<i class="fas fa-check-double"></i>';
+                    this.title = 'Already taken';
+                    this.style.background = '#2e9249';
+                    setTimeout(() => {
+                        reminderItem.remove();
+                        alert('Medication logged successfully!');
+                    }, 300);
+                });
+            });
+            
+            document.querySelectorAll('.reminder-btn.snooze').forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Reminder snoozed for 15 minutes');
+                });
+            });
+            
+            // Set today's date as min for log date
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('log-date').setAttribute('min', today);
+            document.getElementById('log-date').setAttribute('max', today);
+            document.getElementById('start-date').setAttribute('min', today);
+            
+            // Initialize adherence chart
+            const ctx = document.getElementById('adherenceChart').getContext('2d');
+            const adherenceChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan 1', 'Jan 5', 'Jan 10', 'Jan 15', 'Jan 20', 'Jan 25', 'Jan 30'],
+                    datasets: [{
+                        label: 'Adherence Rate (%)',
+                        data: [85, 88, 90, 87, 92, 94, 92],
+                        borderColor: '#1a73e8',
+                        backgroundColor: 'rgba(26, 115, 232, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#1a73e8',
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Medication Adherence Trend (Last 30 Days)'
+                        },
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 80,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Adherence Rate (%)'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Date'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Responsive adjustments
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768 && sidebar.classList.contains('active')) {
+                    sidebar.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
